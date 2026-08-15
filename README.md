@@ -46,3 +46,7 @@ This project is provided solely for personal study and technical discussion. Thi
 The author does not encourage modification, circumvention, or cracking of third-party software. Before using, studying, adapting, or testing any part of this project, make sure that you have authorization from the relevant copyright holder.
 
 You assume all responsibility for use of this material. The author is not responsible for data loss, device issues, account restrictions, legal consequences, or any other loss arising from the source code or release asset.
+
+## License
+
+No license is granted. All rights are reserved. Permission to use, copy, modify, or redistribute this project is not granted.
