@@ -1,21 +1,19 @@
-# AcFun.apk Research Module
+# AcFun LSPosed Module
 
 **Languages:** English | [简体中文](README.zh-CN.md)
 
-This repository preserves an LSPosed module created for the closed competition sample `AcFun.apk 1.9.5`.
+An LSPosed module for `AcFun.apk 1.9.5`. It combines Java-side Android hooks with an ARM64 native component for a version-specific target process.
 
-The sample service is no longer available. The module is therefore published as a study reference only, not as a working service-access or download tool.
+## Features
 
-## What It Contains
+- Handles RootBeer root-state checks so the module can operate in a prepared LSPosed environment.
+- Applies guarded ARM64 in-memory patches for the supported build. A patch is skipped when its expected instruction signature does not match.
+- Captures the active media address from the target player's native layer.
+- Adds a compact download control on supported video pages and opens a separate task manager for queued work.
+- Downloads direct media and HLS playlists, including AES-128 HLS segments when the playlist supplies a key.
+- Provides foreground progress notifications, persistent task records, pause, resume, cancel, retry, and completed-task cleanup.
 
-The module demonstrates a compact Android extension structure:
-
-- An LSPosed entry point scoped to the tested application.
-- A small in-app control and task-management flow for media handling.
-- Foreground-service notifications, queued work, retry handling, and download-record management.
-- Coordination between Java-side Android code and an ARM64 native component.
-
-The public source and release package do not include the target application, proxy code, certificate material, or development capture tools.
+The module package and source are scoped to the version listed below. It is not a general-purpose module for other applications or versions.
 
 ## Compatibility
 
@@ -25,26 +23,26 @@ The public source and release package do not include the target application, pro
 | Android | API 29 or later |
 | Framework | LSPosed API 82 or later |
 | Architecture | `arm64-v8a` |
-| Device setup | A device environment capable of running LSPosed |
-
-Compatibility is limited to the sample version above. It should not be expected to work with another application, another version, or a service that has been shut down.
+| Device setup | Rooted Android device with a working LSPosed installation |
 
 ## Installation
 
-1. Install the module APK from the Release assets.
-2. Enable the module in LSPosed and apply its requested scope.
-3. Restart the affected application process when LSPosed requests it.
+1. Install the module APK from the [Release](../../releases) page.
+2. Enable it in LSPosed and select `AcFun.apk` as its scope.
+3. Restart the target application process when LSPosed requests it.
 
 Release assets contain the module only. `AcFun.apk` is not included or distributed here.
 
-## Implementation Notes
+## How It Works
 
-The module uses Android Java APIs, the LSPosed module interface, Android foreground-service and media-storage APIs, and a small ARM64 native component. The native portion is included to show how a Java module can coordinate with version-specific native code.
+The LSPosed entry point attaches to the target process, initializes the native ARM64 component, and installs the injected video-page control. The native layer performs the version-specific runtime work; the Java layer owns the user interface, download queue, foreground service, storage, and task history.
+
+The source uses Android Java APIs, the LSPosed module interface, Android foreground-service and MediaStore APIs, and a small C implementation compiled for ARM64.
 
 ## Notice
 
-This repository is provided solely for personal study and technical discussion. This repository is the only authorized distribution channel. Do not mirror, repost, redistribute, sell, sublicense, or publish this module or modified copies on other public platforms.
+This project is provided solely for personal study and technical discussion. This repository is the only authorized distribution source. Do not mirror, repost, redistribute, sell, sublicense, or publish this module or modified copies on other public platforms.
 
-The author does not encourage modification, circumvention, or cracking of third-party software. Before using, studying, adapting, or testing any part of this project, make sure you have authorization from the relevant software copyright holder.
+The author does not encourage modification, circumvention, or cracking of third-party software. Before using, studying, adapting, or testing any part of this project, make sure that you have authorization from the relevant copyright holder.
 
-You assume all responsibility for your use of this material. The author is not responsible for data loss, device issues, account restrictions, legal consequences, or any other loss arising from use of the source code or release asset.
+You assume all responsibility for use of this material. The author is not responsible for data loss, device issues, account restrictions, legal consequences, or any other loss arising from the source code or release asset.

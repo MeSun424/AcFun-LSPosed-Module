@@ -15,7 +15,7 @@
 
 This release contains the module only. `AcFun.apk` is not included or distributed.
 
-The source and APK remove unused proxy handling, certificate material, and development diagnostic output. The target sample service has been shut down; this release is retained for study and discussion only.
+The module provides guarded ARM64 runtime patches, media-address capture, an injected video-page download control, and a persistent download manager for direct and HLS media.
 
 ## 简体中文
 
@@ -32,4 +32,4 @@ The source and APK remove unused proxy handling, certificate material, and devel
 
 本 Release 仅包含模块，不包含或分发 `AcFun.apk`。
 
-源码和 APK 已移除未使用的代理处理、证书材料及开发诊断输出。目标比赛样本服务已经关闭，本 Release 仅保留学习与交流价值。
+模块包含带校验的 ARM64 运行时补丁、媒体地址捕获、视频页下载入口，以及面向直链和 HLS 媒体的持久化下载管理功能。
