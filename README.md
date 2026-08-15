@@ -6,9 +6,9 @@ An LSPosed module for `AcFun.apk 1.9.5`. It combines Java-side Android hooks wit
 
 ## Features
 
-- Handles RootBeer root-state checks so the module can operate in a prepared LSPosed environment.
-- Applies guarded ARM64 in-memory patches for the supported build. A patch is skipped when its expected instruction signature does not match.
-- Captures the active media address from the target player's native layer.
+- Removes multiple advertising elements from the target app, including launch-screen ads and countdowns, recommendation-page placements, and promotional banners.
+- Removes the membership restriction on the app's `Jinman` feature.
+- Unlocks the app's daily playback limit.
 - Adds a compact download control on supported video pages and opens a separate task manager for queued work.
 - Downloads direct media and HLS playlists, including AES-128 HLS segments when the playlist supplies a key.
 - Provides foreground progress notifications, persistent task records, pause, resume, cancel, retry, and completed-task cleanup.
